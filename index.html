@@ -45,7 +45,11 @@
       <p id="searchMsg" class="msg" role="status"></p>
     </form>
 
-    <nav class="filters" id="filters" aria-label="Filtri"></nav>
+    <div class="filters-wrap">
+      <button type="button" class="f-arrow prev" id="filtersPrev" aria-label="Scorri a sinistra" hidden>‹</button>
+      <nav class="filters" id="filters" aria-label="Filtri"></nav>
+      <button type="button" class="f-arrow next" id="filtersNext" aria-label="Scorri a destra" hidden>›</button>
+    </div>
 
     <div class="list-head">
       <h2 id="listTitle"></h2>

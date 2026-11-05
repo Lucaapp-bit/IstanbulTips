@@ -191,7 +191,44 @@
       `<button type="button" class="chip${x.k === 'all' || x.k === 'must' ? ' ' + x.k : ''}${filter === x.k ? ' active' : ''}" data-cat="${x.k}" style="--cc:${x.c || 'var(--ink)'}" aria-pressed="${filter === x.k}">
         <span class="dot">${ic(x.i, 14, x.k === 'must')}</span>${esc(t(x.k))}</button>`
     ).join('');
+    updateFilterArrows();
   }
+
+  function updateFilterArrows() {
+    const f = $('filters'), prev = $('filtersPrev'), next = $('filtersNext');
+    if (!f || !prev || !next) return;
+    const max = f.scrollWidth - f.clientWidth;
+    prev.hidden = f.scrollLeft <= 2;
+    next.hidden = max <= 2 || f.scrollLeft >= max - 2;
+  }
+
+  (function initFilterScroll() {
+    const f = $('filters');
+    if (!f) return;
+    const step = () => Math.max(160, f.clientWidth * 0.7);
+    $('filtersPrev').addEventListener('click', () => f.scrollBy({ left: -step(), behavior: 'smooth' }));
+    $('filtersNext').addEventListener('click', () => f.scrollBy({ left: step(), behavior: 'smooth' }));
+    f.addEventListener('scroll', updateFilterArrows, { passive: true });
+    window.addEventListener('resize', updateFilterArrows);
+    // mouse wheel scrolls the bar horizontally
+    f.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && f.scrollWidth > f.clientWidth) {
+        e.preventDefault();
+        f.scrollBy({ left: e.deltaY, behavior: 'auto' });
+      }
+    }, { passive: false });
+    // click-and-drag with the mouse
+    let down = false, sx = 0, sl = 0, moved = false;
+    f.addEventListener('mousedown', (e) => { down = true; moved = false; sx = e.pageX; sl = f.scrollLeft; });
+    window.addEventListener('mouseup', () => { down = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!down) return;
+      const dx = e.pageX - sx;
+      if (Math.abs(dx) > 5) { moved = true; f.style.scrollBehavior = 'auto'; f.scrollLeft = sl - dx; }
+    });
+    f.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; f.style.scrollBehavior = ''; } }, true);
+    window.addEventListener('load', updateFilterArrows);
+  })();
 
   function visiblePlaces() {
     let list = places.filter((p) => filter === 'all' || (filter === 'must' ? p.mustSee : p.category === filter));
