@@ -10,7 +10,6 @@
     see: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4Z"/>',
     hamam: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
     area: '<path d="M14.1 5.55a2 2 0 0 0 1.79 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.79 0l-4.21-2.1a2 2 0 0 0-1.79 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.55-2.27a2 2 0 0 1 1.79 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/>',
-    stay: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
     all: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/>',
     star: '<path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.75a2.12 2.12 0 0 0 1.6-1.16z"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
@@ -28,7 +27,7 @@
   /* ---------- categories ---------- */
   const CATS = {
     eat: '#e4572e', cafe: '#8a5a3c', bar: '#7b4bd6', club: '#d6338f',
-    see: '#2f6fe0', hamam: '#0f9d93', area: '#43a047', stay: '#3a4a63'
+    see: '#2f6fe0', hamam: '#0f9d93', area: '#43a047'
   };
   const catColor = (k) => CATS[k] || CATS.see;
   const CENTER = [41.0369, 28.985];
@@ -39,7 +38,7 @@
       admin: 'Admin', whereAreYou: 'Dove sei?', searchPlaceholder: 'Dove sei? Es. Taksim',
       search: 'Cerca', useMyLocation: 'Usa la mia posizione', radius: 'Raggio', togglePanel: 'Apri o chiudi l’elenco',
       all: 'Tutti', must: 'Da non perdere', eat: 'Mangiare', cafe: 'Caffè', bar: 'Bar', club: 'Discoteche', see: 'Da vedere',
-      hamam: 'Hamam', area: 'Quartieri', stay: 'Dove alloggiare',
+      hamam: 'Hamam', area: 'Quartieri',
       mustSee: 'Da non perdere',
       openMaps: 'Apri in Google Maps', noResultsNear: 'Nessun consiglio entro il raggio scelto. Ecco i più vicini',
       nearYou: 'Vicino a te', allRecs: 'Tutti i consigli', notFound: 'Posizione non trovata. Prova con un altro nome.',
@@ -62,7 +61,7 @@
       admin: 'Admin', whereAreYou: 'Where are you?', searchPlaceholder: 'Where are you? E.g. Taksim',
       search: 'Search', useMyLocation: 'Use my location', radius: 'Radius', togglePanel: 'Open or close the list',
       all: 'All', must: 'Must see', eat: 'Eat', cafe: 'Cafés', bar: 'Bars', club: 'Clubs', see: 'See',
-      hamam: 'Hammam', area: 'Neighbourhoods', stay: 'Where to stay',
+      hamam: 'Hammam', area: 'Neighbourhoods',
       mustSee: 'Must see',
       openMaps: 'Open in Google Maps', noResultsNear: 'No tips within the chosen radius. Here are the closest ones',
       nearYou: 'Near you', allRecs: 'All recommendations', notFound: 'Location not found. Try another name.',
@@ -407,7 +406,6 @@
     let q = p;
     if (q.category === 'drink') q = { ...q, category: 'cafe' };
     if (q.category === 'other' || !CATS[q.category]) q = { ...q, category: q.category === 'drink' ? 'cafe' : 'see' };
-    if (q.category === 'stay' && /^seed-stay-(cihangir|beyoglu|besiktas)$/.test(q.id)) q = { ...q, category: 'area' };
     return q;
   });
 
